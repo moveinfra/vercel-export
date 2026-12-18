@@ -324,7 +324,7 @@ export function terraform(inv) {
 }
 
 export default {
-  platform: 'vercel', title: 'Vercel', tool: 'vercel-export', version: VERSION,
+  platform: 'vercel', title: 'Vercel', tool: 'vercel-export', version: VERSION, composeEnvironments: ['production'],
   auth: 'VERCEL_TOKEN (vercel.com/account/tokens) or `vercel login`; VERCEL_TEAM_ID for a team.',
   listProjects, inventory, terraform,
 };

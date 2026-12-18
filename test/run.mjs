@@ -20,7 +20,7 @@ try {
   assert.match(projects, /prj_docs0000000000000000000002\s+docs/, 'second page of projects');
   await run('export', 'shop-web', '--out', out);
   const md = readFileSync(out + 'inventory.md', 'utf8');
-  const compose = readFileSync(out + 'docker-compose.production.yml', 'utf8');
+  const compose = readFileSync(out + 'docker-compose.yml', 'utf8');
   const CIPHER = /FAKE0ciphertext|FAKE0pg0|FAKE0kv0|FAKE0blob0/;
   for (const [f, c] of readAll(out)) {
     assert.ok(!c.includes('FAKE0secret0value0for0tests'), `secret leaked into ${f}`);
@@ -46,7 +46,7 @@ try {
   assert.match(compose, /image: curlimages\/curl/);
   assert.match(compose, /http:\/\/shop-web:3000\/api\/cron\/digest/);
   assert.match(compose, /"3000:3000"|3000:3000/);
-  const dotenv = readFileSync(out + '.env.example.production', 'utf8');
+  const dotenv = readFileSync(out + '.env.example', 'utf8');
   for (const k of ['STRIPE_SECRET_KEY', 'SESSION_SECRET', 'POSTGRES_PASSWORD', 'CRON_SECRET']) assert.match(dotenv, new RegExp('^' + k + '=$', 'm'));
   const preview = readFileSync(out + 'inventory.json', 'utf8');
   assert.match(preview, /"name": "preview"/);
