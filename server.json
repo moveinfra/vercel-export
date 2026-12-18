@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.moveinfra/vercel-export",
+  "title": "Vercel Export",
+  "description": "Read-only Vercel project inventory, docker-compose draft and Terraform to move it elsewhere.",
+  "repository": {
+    "url": "https://github.com/moveinfra/vercel-export",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/moveinfra/vercel-export",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "vercel-export",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "VERCEL_TOKEN",
+          "description": "Vercel access token (vercel.com/account/tokens). Read-only use.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "VERCEL_TEAM_ID",
+          "description": "Team id, for projects that belong to a team.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
